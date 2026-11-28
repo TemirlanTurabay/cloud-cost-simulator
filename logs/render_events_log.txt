@@ -1,0 +1,62 @@
+2026-11-28T18:32:55.082722845Z ==> Deploying...
+2026-11-28T18:32:55.187245687Z ==> Setting WEB_CONCURRENCY=1 by default, based on available CPUs in the instance
+2026-11-28T18:33:11.705349854Z ==> Running 'gunicorn app:app'
+2026-11-28T18:33:36.41184126Z [2026-11-28 18:33:36 +0000] [62] [INFO] Starting gunicorn 27.0.1
+2026-11-28T18:33:36.412117377Z [2026-11-28 18:33:36 +0000] [62] [INFO] Listening at: http://0.0.0.0:10000 (62)
+2026-11-28T18:33:36.412142638Z [2026-11-28 18:33:36 +0000] [62] [INFO] Using worker: sync
+2026-11-28T18:33:36.502709656Z [2026-11-28 18:33:36 +0000] [73] [INFO] Booting worker with pid: 73
+2026-11-28T18:33:37.199835087Z 127.0.0.1 - - [28/Nov/2026:18:33:37 +0000] "HEAD / HTTP/1.1" 200 0 "-" "Go-http-client/1.1"
+2026-11-28T18:33:37.507092663Z [2026-11-28 18:33:37 +0000] [62] [INFO] Control socket listening at /opt/render/.gunicorn/gunicorn.ctl
+2026-11-28T18:33:40.907546792Z ==> Your service is live 🎉
+2026-11-28T18:33:40.971034669Z 127.0.0.1 - - [28/Nov/2026:18:33:40 +0000] "GET / HTTP/1.1" 200 2559 "-" "Go-http-client/2.0"
+2026-11-28T18:33:41.001136917Z ==> 
+2026-11-28T18:33:41.004073999Z ==> ///////////////////////////////////////////////////////////
+2026-11-28T18:33:41.007023191Z ==> 
+2026-11-28T18:33:41.010274088Z ==> Available at your primary URL https://cloud-cost-simulator.onrender.com
+2026-11-28T18:33:41.013244711Z ==> 
+2026-11-28T18:33:41.015983289Z ==> ///////////////////////////////////////////////////////////
+2026-11-28T18:34:34.821142354Z 127.0.0.1 - - [28/Nov/2026:18:34:34 +0000] "GET /static/pie_chart.png?v=1795890874 HTTP/1.1" 200 0 "https://cloud-cost-simulator.onrender.com/calculate" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T18:34:35.253506005Z 127.0.0.1 - - [28/Nov/2026:18:34:35 +0000] "GET /static/line_chart.png?v=1795890874 HTTP/1.1" 200 0 "https://cloud-cost-simulator.onrender.com/calculate" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T18:34:40.272736838Z 127.0.0.1 - - [28/Nov/2026:18:34:40 +0000] "GET /download HTTP/1.1" 200 0 "https://cloud-cost-simulator.onrender.com/calculate" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T18:34:57.495103733Z 127.0.0.1 - - [28/Nov/2026:18:34:57 +0000] "GET / HTTP/1.1" 200 2559 "https://cloud-cost-simulator.onrender.com/calculate" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T18:35:43.447354319Z 127.0.0.1 - - [28/Nov/2026:18:35:43 +0000] "GET / HTTP/1.1" 200 2559 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T18:35:51.008356148Z 127.0.0.1 - - [28/Nov/2026:18:35:51 +0000] "POST /calculate HTTP/1.1" 200 4309 "https://cloud-cost-simulator.onrender.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T18:35:51.288128499Z 127.0.0.1 - - [28/Nov/2026:18:35:51 +0000] "GET /static/pie_chart.png?v=1795890951 HTTP/1.1" 200 0 "https://cloud-cost-simulator.onrender.com/calculate" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T18:35:51.755323545Z 127.0.0.1 - - [28/Nov/2026:18:35:51 +0000] "GET /static/line_chart.png?v=1795890951 HTTP/1.1" 200 0 "https://cloud-cost-simulator.onrender.com/calculate" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T18:36:07.128421596Z 127.0.0.1 - - [28/Nov/2026:18:36:07 +0000] "GET / HTTP/1.1" 200 2559 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T18:38:43.98689916Z ==> Detected service running on port 10000
+2026-11-28T18:38:44.106093519Z ==> Docs on specifying a port: https://render.com/docs/web-services#port-binding
+2026-11-28T18:51:07.232100809Z [2026-11-28 18:51:07 +0000] [62] [INFO] Handling signal: term
+2026-11-28T18:51:07.233176047Z [2026-11-28 18:51:07 +0000] [73] [INFO] Worker exiting (pid: 73)
+2026-11-28T18:51:09.83636806Z [2026-11-28 18:51:09 +0000] [62] [INFO] Shutting down: Master
+2026-11-28T18:56:05.994783302Z ==> Running 'gunicorn app:app'
+2026-11-28T18:56:30.194160005Z [2026-11-28 18:56:30 +0000] [44] [INFO] Starting gunicorn 27.0.1
+2026-11-28T18:56:30.194539575Z [2026-11-28 18:56:30 +0000] [44] [INFO] Listening at: http://0.0.0.0:10000 (44)
+2026-11-28T18:56:30.194573686Z [2026-11-28 18:56:30 +0000] [44] [INFO] Using worker: sync
+2026-11-28T18:56:30.200875063Z [2026-11-28 18:56:30 +0000] [55] [INFO] Booting worker with pid: 55
+2026-11-28T18:56:30.910792487Z [2026-11-28 18:56:30 +0000] [44] [INFO] Control socket listening at /opt/render/.gunicorn/gunicorn.ctl
+2026-11-28T18:56:35.23364713Z 127.0.0.1 - - [28/Nov/2026:18:56:35 +0000] "HEAD /calculate HTTP/1.1" 405 0 "https://cloud-cost-simulator.onrender.com/calculate" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T18:56:35.535451018Z 127.0.0.1 - - [28/Nov/2026:18:56:35 +0000] "GET /calculate HTTP/1.1" 405 153 "https://cloud-cost-simulator.onrender.com/calculate" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T18:56:40.398625281Z 127.0.0.1 - - [28/Nov/2026:18:56:40 +0000] "GET /calculate HTTP/1.1" 405 153 "https://cloud-cost-simulator.onrender.com/calculate" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T18:56:46.827885242Z 127.0.0.1 - - [28/Nov/2026:18:56:46 +0000] "GET / HTTP/1.1" 200 2559 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2026-11-28T19:07:32.031089639Z ==> Deploying...
+2026-11-28T19:07:32.309656791Z ==> Setting WEB_CONCURRENCY=1 by default, based on available CPUs in the instance
+2026-11-28T19:07:43.350368143Z ==> Running 'gunicorn app:app'
+2026-11-28T19:08:10.157706079Z [2026-11-28 19:08:10 +0000] [61] [INFO] Starting gunicorn 27.0.1
+2026-11-28T19:08:10.158026667Z [2026-11-28 19:08:10 +0000] [61] [INFO] Listening at: http://0.0.0.0:10000 (61)
+2026-11-28T19:08:10.15807999Z [2026-11-28 19:08:10 +0000] [61] [INFO] Using worker: sync
+2026-11-28T19:08:10.247046996Z [2026-11-28 19:08:10 +0000] [73] [INFO] Booting worker with pid: 73
+2026-11-28T19:08:10.848669624Z 127.0.0.1 - - [28/Nov/2026:19:08:10 +0000] "HEAD / HTTP/1.1" 200 0 "-" "Go-http-client/1.1"
+2026-11-28T19:08:11.158339117Z [2026-11-28 19:08:11 +0000] [61] [INFO] Control socket listening at /opt/render/.gunicorn/gunicorn.ctl
+2026-11-28T19:08:12.484386923Z [2026-11-28 19:08:12 +0000] [44] [INFO] Handling signal: term
+2026-11-28T19:08:12.485526083Z [2026-11-28 19:08:12 +0000] [55] [INFO] Worker exiting (pid: 55)
+2026-11-28T19:08:13.00219858Z ==> Your service is live 🎉
+2026-11-28T19:08:13.093513303Z 127.0.0.1 - - [28/Nov/2026:19:08:13 +0000] "GET / HTTP/1.1" 200 2559 "-" "Go-http-client/2.0"
+2026-11-28T19:08:13.154842368Z ==> 
+2026-11-28T19:08:13.158348733Z ==> ///////////////////////////////////////////////////////////
+2026-11-28T19:08:13.160712475Z ==> 
+2026-11-28T19:08:13.163814041Z ==> Available at your primary URL https://cloud-cost-simulator.onrender.com
+2026-11-28T19:08:13.16634913Z ==> 
+2026-11-28T19:08:13.168438058Z ==> ///////////////////////////////////////////////////////////
+2026-11-28T19:08:15.088722206Z [2026-11-28 19:08:15 +0000] [44] [INFO] Shutting down: Master
+2026-11-28T19:10:18.916501024Z 127.0.0.1 - - [28/Nov/2026:19:10:18 +0000] "GET / HTTP/1.1" 200 2559 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"

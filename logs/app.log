@@ -6,3 +6,12 @@
 2026-11-29 00:05:07 | INFO | Calculation: cpu_hours=100 storage_gb=50 bandwidth_gb=30 -> total_cost=$7.80 (6-month total $61.73)
 2026-11-29 00:05:07 | INFO | Excel file downloaded
 2026-11-29 00:05:07 | INFO | Calculation: cpu_hours=100 storage_gb=50 bandwidth_gb=30 -> total_cost=$7.80 (6-month total $61.73)
+2026-11-29 00:15:31 | INFO | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.170:5000
+2026-11-29 00:15:31 | INFO | Press CTRL+C to quit
+2026-11-29 00:15:31 | INFO |  * Restarting with stat
+2026-11-29 00:15:33 | WARNING |  * Debugger is active!
+2026-11-29 00:15:42 | INFO | 127.0.0.1 - - [29/Nov/2026 00:15:42] "GET / HTTP/1.1" 200 -
+2026-11-29 00:15:42 | INFO | 127.0.0.1 - - [29/Nov/2026 00:15:42] "GET /favicon.ico HTTP/1.1" 404 -
