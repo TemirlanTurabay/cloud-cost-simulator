@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- result.html: shows the calculated costs, the charts, and a link to download the Excel file -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cost Results</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #191919;
+      margin: 0;
+      padding: 40px 16px;
+    }
+    .page { max-width: 900px; margin: 0 auto; }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+      overflow-x: auto; /* wide tables scroll on small phones */
+    }
+    h1 { font-size: 26px; }
+    h2 { margin-top: 0; font-size: 18px; }
+    .subtitle { color: #666; margin-top: -10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border-bottom: 1px solid #e5e5e5; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #f4f6f9; }
+    tr.total td { font-weight: bold; border-top: 2px solid #191919; }
+    .charts { display: flex; flex-wrap: wrap; gap: 20px; }
+    .charts .card { flex: 1 1 360px; text-align: center; }
+    .charts img { max-width: 100%; height: auto; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 16px;
+    }
+    .primary { background: #257de0; color: white; }
+    .primary:hover { background: #1b64be; }
+    .secondary { background: white; color: #257de0; border: 1px solid #257de0; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Your estimated cloud bill</h1>
+    <p class="subtitle">
+      Usage: {{ inputs.cpu_hours }} CPU hours · {{ inputs.storage_gb }} GB storage ·
+      {{ inputs.bandwidth_gb }} GB bandwidth
+    </p>
+
+    <!-- This month's cost table -->
+    <div class="card">
+      <h2>This month</h2>
+      <table>
+        <tr><th>Item</th><th>Cost</th></tr>
+        <tr><td>Compute</td><td>${{ "%.2f"|format(cost.compute_cost) }}</td></tr>
+        <tr><td>Storage</td><td>${{ "%.2f"|format(cost.storage_cost) }}</td></tr>
+        <tr><td>Bandwidth</td><td>${{ "%.2f"|format(cost.bandwidth_cost) }}</td></tr>
+        <tr class="total"><td>Total</td><td>${{ "%.2f"|format(cost.total_cost) }}</td></tr>
+      </table>
+    </div>
+
+    <!-- The two charts (?v=... makes the browser load the newest image) -->
+    <div class="charts">
+      <div class="card">
+        <img src="{{ url_for('static', filename=pie_chart) }}?v={{ version }}"
+             alt="Pie chart of compute, storage and bandwidth cost">
+      </div>
+      <div class="card">
+        <img src="{{ url_for('static', filename=line_chart) }}?v={{ version }}"
+             alt="Line chart of total cost per month">
+      </div>
+    </div>
+
+    <!-- 6-month simulation table -->
+    <div class="card">
+      <h2>Next 6 months (usage grows 10% per month)</h2>
+      <table>
+        <tr>
+          <th>Month</th><th>Compute</th><th>Storage</th><th>Bandwidth</th><th>Total</th>
+        </tr>
+        {% for m in months %}
+          <tr>
+            <td>{{ m.month }}</td>
+            <td>${{ "%.2f"|format(m.compute_cost) }}</td>
+            <td>${{ "%.2f"|format(m.storage_cost) }}</td>
+            <td>${{ "%.2f"|format(m.bandwidth_cost) }}</td>
+            <td>${{ "%.2f"|format(m.total_cost) }}</td>
+          </tr>
+        {% endfor %}
+        <tr class="total">
+          <td>TOTAL</td><td></td><td></td><td></td>
+          <td>${{ "%.2f"|format(six_month_total) }}</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="buttons">
+      <a class="button primary" href="{{ url_for('download') }}">Download Excel</a>
+      <a class="button secondary" href="{{ url_for('index') }}">New calculation</a>
+    </div>
+  </div>
+</body>
+</html>

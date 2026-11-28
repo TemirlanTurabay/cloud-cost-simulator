@@ -1,0 +1,9 @@
+# render.yaml: tells Render how to build and start this app
+services:
+  - type: web
+    name: cloud-cost-simulator
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # gunicorn automatically listens on the PORT that Render provides
+    startCommand: gunicorn app:app

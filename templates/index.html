@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- index.html: the home page with the form where the user enters usage -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Cost Simulator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #191919;
+      margin: 0;
+      padding: 40px 16px;
+    }
+    .card {
+      max-width: 420px;
+      margin: 0 auto;
+      background: white;
+      padding: 28px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    h1 { margin-top: 0; font-size: 24px; }
+    p.intro { color: #666; margin-top: -8px; }
+    label { display: block; margin: 16px 0 6px; font-weight: bold; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 24px;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      color: white;
+      background: #257de0;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #1b64be; }
+    .errors {
+      background: #fdecec;
+      border: 1px solid #dc3c3d;
+      color: #a12a2b;
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
+    .errors ul { margin: 0; padding-left: 18px; }
+    .prices { font-size: 13px; color: #666; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Cloud Cost Simulator</h1>
+    <p class="intro">Enter your monthly usage to estimate the bill.</p>
+
+    <!-- Friendly error messages (only shown if something was wrong) -->
+    {% if errors %}
+      <div class="errors">
+        <ul>
+          {% for error in errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <form action="/calculate" method="post">
+      {% for name, label in fields %}
+        <label for="{{ name }}">{{ label }}</label>
+        <input type="text" inputmode="decimal" id="{{ name }}" name="{{ name }}"
+               value="{{ values.get(name, '') }}" placeholder="e.g. 100" required>
+      {% endfor %}
+      <button type="submit">Calculate</button>
+    </form>
+
+    <p class="prices">
+      Prices: CPU $0.05 / hour · Storage $0.02 / GB / month ·
+      Bandwidth $0.09 / GB (first 10 GB free)
+    </p>
+  </div>
+</body>
+</html>
