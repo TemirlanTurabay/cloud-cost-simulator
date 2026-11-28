@@ -20,8 +20,11 @@ A simple Flask web app that estimates a monthly cloud bill, simulates 6 months o
 | `excel_export.py` | Excel file creation |
 | `templates/index.html` | Input form |
 | `templates/result.html` | Results page |
-| `static/` | Generated chart images |
-| `output/` | Generated Excel files |
+| `run_demo.py` | Runs 3 example scenarios (small, medium, large) |
+| `test_app.py` | Automatic tests |
+| `static/` | Chart images for the web app |
+| `output/` | Excel files, demo charts and `results_summary.txt` |
+| `logs/` | `app.log` (app activity) and `local_run_log.txt` (demo + test run) |
 | `render.yaml` | Deployment settings for Render |
 
 ## Run it on your computer (Windows PowerShell)
@@ -34,6 +37,13 @@ python app.py
 ```
 
 Then open http://127.0.0.1:5000
+
+## Demo and tests
+
+```
+python run_demo.py
+python -m unittest -v test_app
+```
 
 ## Deploy on Render
 

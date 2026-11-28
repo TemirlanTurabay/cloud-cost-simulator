@@ -20,13 +20,14 @@ LIGHT_TEXT = "#666666"
 GRID_COLOR = "#e5e5e5"
 
 
-def create_pie_chart(cost, filename="pie_chart.png"):
+def create_pie_chart(cost, filename="pie_chart.png", folder=STATIC_FOLDER):
     """Pie chart of compute vs storage vs bandwidth cost.
 
     cost: the dictionary returned by cost_model.calculate_cost()
-    Returns the file name (inside static/) so templates can show it.
+    folder: where to save the image (static/ by default, for the web app)
+    Returns the file name so templates can show it.
     """
-    os.makedirs(STATIC_FOLDER, exist_ok=True)
+    os.makedirs(folder, exist_ok=True)
 
     labels = ["Compute", "Storage", "Bandwidth"]
     values = [cost["compute_cost"], cost["storage_cost"], cost["bandwidth_cost"]]
@@ -56,19 +57,20 @@ def create_pie_chart(cost, filename="pie_chart.png"):
                  color=TEXT_COLOR, fontsize=13, pad=25)  # pad = space under the title
     ax.axis("equal")  # keep the pie round
 
-    path = os.path.join(STATIC_FOLDER, filename)
+    path = os.path.join(folder, filename)
     fig.savefig(path, dpi=100, bbox_inches="tight")
     plt.close(fig)  # free memory (important in a web app)
     return filename
 
 
-def create_line_chart(monthly_results, filename="line_chart.png"):
+def create_line_chart(monthly_results, filename="line_chart.png", folder=STATIC_FOLDER):
     """Line chart of total cost per month.
 
     monthly_results: the list returned by cost_model.simulate_months()
-    Returns the file name (inside static/) so templates can show it.
+    folder: where to save the image (static/ by default, for the web app)
+    Returns the file name so templates can show it.
     """
-    os.makedirs(STATIC_FOLDER, exist_ok=True)
+    os.makedirs(folder, exist_ok=True)
 
     months = [row["month"] for row in monthly_results]
     totals = [row["total_cost"] for row in monthly_results]
@@ -98,7 +100,7 @@ def create_line_chart(monthly_results, filename="line_chart.png"):
     for side in ("left", "bottom"):
         ax.spines[side].set_color(GRID_COLOR)
 
-    path = os.path.join(STATIC_FOLDER, filename)
+    path = os.path.join(folder, filename)
     fig.savefig(path, dpi=100, bbox_inches="tight")
     plt.close(fig)
     return filename

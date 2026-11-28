@@ -5,6 +5,6 @@ venv/
 # Python cache files
 __pycache__/
 
-# Generated files (created again on every calculation)
-output/*.xlsx
+# Chart images made by the web app (created again on every calculation).
+# Note: logs/ and output/ are NOT ignored, because they are submitted.
 static/*.png

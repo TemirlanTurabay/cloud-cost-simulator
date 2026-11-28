@@ -38,9 +38,9 @@ def create_excel(monthly_results, filename):
     ]
 
     # Add a TOTAL row that sums every column except "Month"
-    totals = bill.drop(columns="Month").sum().round(2)
+    totals = bill.drop(columns="Month").sum().round(2).to_dict()
     totals["Month"] = "TOTAL"
-    bill = pd.concat([bill, totals.to_frame().T], ignore_index=True)
+    bill = pd.concat([bill, pd.DataFrame([totals])], ignore_index=True)
 
     # --- Sheet 2: Prices ---
     prices = pd.DataFrame([

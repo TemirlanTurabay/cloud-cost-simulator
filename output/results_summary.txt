@@ -1,0 +1,66 @@
+Cloud Cost Simulator - demo results
+Created: 2026-11-29 00:05:05
+Prices: CPU $0.05/hour, storage $0.02/GB/month, bandwidth $0.09/GB (first 10 GB free)
+
+=== SMALL scenario ===
+Inputs: CPU hours=50, storage GB=20, bandwidth GB=10
+
+This month:
+  Compute:   $2.50
+  Storage:   $0.40
+  Bandwidth: $0.00
+  TOTAL:     $2.90
+
+Next 6 months (usage grows 10% per month):
+  Month    Compute   Storage  Bandwidth     Total
+  1           2.50      0.40       0.00      2.90
+  2           2.75      0.44       0.09      3.28
+  3           3.03      0.48       0.19      3.70
+  4           3.33      0.53       0.30      4.16
+  5           3.66      0.59       0.42      4.66
+  6           4.03      0.64       0.55      5.22
+  6-month TOTAL: $23.92
+
+Files: small_costs.xlsx, small_pie_chart.png, small_line_chart.png
+
+=== MEDIUM scenario ===
+Inputs: CPU hours=200, storage GB=100, bandwidth GB=50
+
+This month:
+  Compute:   $10.00
+  Storage:   $2.00
+  Bandwidth: $3.60
+  TOTAL:     $15.60
+
+Next 6 months (usage grows 10% per month):
+  Month    Compute   Storage  Bandwidth     Total
+  1          10.00      2.00       3.60     15.60
+  2          11.00      2.20       4.05     17.25
+  3          12.10      2.42       4.55     19.07
+  4          13.31      2.66       5.09     21.06
+  5          14.64      2.93       5.69     23.26
+  6          16.11      3.22       6.35     25.67
+  6-month TOTAL: $121.91
+
+Files: medium_costs.xlsx, medium_pie_chart.png, medium_line_chart.png
+
+=== LARGE scenario ===
+Inputs: CPU hours=1000, storage GB=500, bandwidth GB=300
+
+This month:
+  Compute:   $50.00
+  Storage:   $10.00
+  Bandwidth: $26.10
+  TOTAL:     $86.10
+
+Next 6 months (usage grows 10% per month):
+  Month    Compute   Storage  Bandwidth     Total
+  1          50.00     10.00      26.10     86.10
+  2          55.00     11.00      28.80     94.80
+  3          60.50     12.10      31.77    104.37
+  4          66.55     13.31      35.04    114.90
+  5          73.21     14.64      38.63    126.48
+  6          80.53     16.11      42.58    139.21
+  6-month TOTAL: $665.86
+
+Files: large_costs.xlsx, large_pie_chart.png, large_line_chart.png
